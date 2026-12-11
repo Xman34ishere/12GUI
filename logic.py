@@ -2,8 +2,9 @@ from PyQt6.QtWidgets import *
 from TVFile import *
 
 class Logic(QMainWindow, Ui_MainWindow):
+    #course we got da class variables i forgot the technical term for this
     MIN_VOLUME = 0
-    # expanded it to 10 volume levels bcuz that made more sense
+    # expanded it to 20 volume levels bcuz that made more sense
     MAX_VOLUME = 20
     MIN_CHANNEL = 0
     MAX_CHANNEL = 3
@@ -25,20 +26,26 @@ class Logic(QMainWindow, Ui_MainWindow):
         # ro ro change da power(gurenn lagann ref)
         # it switches the power on and off
         self.__power = not self.__power
+        #this updates the text. i'm not going to mention it from now on until i get to the function itself
         self.setTexter()
     def muter(self):
+        #i'm going to not comment on every if self.__power because that would take ALL DAY
         if self.__power:
+            #this simply switches the mute switch
             self.__mute = not self.__mute
             self.setTexter()
     def volUp(self):
         if self.__power:
             if self.__mute:
+                #first, make sure to unmute if muted
                 self.muter()
             if self.__volume < Logic.MAX_VOLUME:
+                #then, as long as you're not at the maximum, go up by one
                 self.__volume = self.__volume + 1
                 self.setTexter()
     def volDown(self):
         if self.__power:
+            #same deal as it's twin except its the minimum and going down
             if self.__mute:
                 self.muter()
             if self.__volume > Logic.MIN_VOLUME:
@@ -46,13 +53,16 @@ class Logic(QMainWindow, Ui_MainWindow):
                 self.setTexter()
     def channelUp(self):
         if self.__power:
+            #if you're at channel 3, you go back to channel 0
             if self.__channel == Logic.MAX_CHANNEL:
                 self.__channel = Logic.MIN_CHANNEL
             else:
+                #otherwise you go up by one
                 self.__channel = self.__channel + 1
             self.setTexter()
     def channelDown(self):
         if self.__power:
+            #again, same thing but in reverse
             if self.__channel == Logic.MIN_CHANNEL:
                 self.__channel = Logic.MAX_CHANNEL
             else:
@@ -60,69 +70,17 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.setTexter()
     def setTexter(self):
         if self.__power:
+            #all this at the top here is to set the volume scriot
+            #vol as a variable is made, then set depending on if you're muted or not
             vol = 0
             if self.__mute:
                 vol = 0
             else:
                 vol = self.__volume
+            #it's multiplied by 5 to replicate the ideal way of setting the volume on your TV
             self.label.setText(f"CH:{self.__channel}\nVOL:{vol * 5}")
         else:
+            #and of course, if the TV's off, turn the TV off
             self.label.setText("[POWER OFF]")
+#forgot to remove the old Television script i used as a baseline from the bottom of the file hahahaha
 
-
-
-###
-# class Television:
-#     MIN_VOLUME = 0
-#     MAX_VOLUME = 2
-#     MIN_CHANNEL = 0
-#     MAX_CHANNEL = 3
-#     def __init__(self):
-#         self.status = False
-#         self.muted = False
-#         self.volume = Television.MIN_VOLUME
-#         self.channel = Television.MIN_CHANNEL
-#     def power(self):
-#         # thank you not keyword for making this way faster
-#         self.status = not (self.status)
-#     def mute(self):
-#         if self.status:
-#             self.muted = not (self.muted)
-#
-#
-#     def channel_up(self):
-#         if self.status:
-#             if self.channel == Television.MAX_CHANNEL:
-#                 self.channel = Television.MIN_CHANNEL
-#             else:
-#                 self.channel = self.channel + 1
-#
-#     def channel_down(self):
-#         if self.status:
-#                 if self.channel == Television.MIN_CHANNEL:
-#                     self.channel = Television.MAX_CHANNEL
-#                 else:
-#                     self.channel = self.channel - 1
-#
-#     def volume_up(self):
-#         if self.status:
-#             if self.muted:
-#                 self.mute()
-#             if self.volume < Television.MAX_VOLUME:
-#                 self.volume = self.volume + 1
-#
-#     def volume_down(self):
-#         if self.status:
-#             if self.muted:
-#                 self.mute()
-#             if self.volume > Television.MIN_VOLUME:
-#                 self.volume = self.volume - 1
-#
-#     def __str__(self):
-#         vol = 0
-#         if self.muted:
-#             vol = 0
-#         else:
-#             vol = self.volume
-#         return f"Power = {self.status}, Channel = {self.channel}, Volume = {vol}"
-#
